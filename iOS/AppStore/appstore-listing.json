@@ -1,0 +1,14 @@
+{
+  "review": {
+    "contactFirstName": "Steve",
+    "contactLastName": "Karmeinsky",
+    "contactPhone": "+447775755503",
+    "contactEmail": "steve@gbnet.net",
+    "demoAccountRequired": false,
+    "notes": "No sign-in is required. To try every feature: Game > New Game > Start clock > tap the scoring buttons (Indoor: +1 / -1 / HR / OC; Outdoor: +1 / HR+1 / HR+2 / HR+3) > when time is up, tap Start Bottom 1, and so on > End Game. On the final screen, tap Share results: it opens the standard share sheet with the results document. Results files are also visible in Files > On My iPhone > Indoor Softball. The Apple Watch app scores the same way and syncs finished games to the iPhone. Nothing is sent anywhere unless the user chooses to."
+  },
+  "ageRating": "none",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "free": true,
+  "excludeTerritories": []
+}

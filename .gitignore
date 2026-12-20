@@ -24,3 +24,4 @@ Android/wear/release/
 *.keystore.properties
 keystore.properties
 iOS/AppStore/screenshots/*.zip
+__pycache__/
