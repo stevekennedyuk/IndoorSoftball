@@ -24,4 +24,3 @@ Android/wear/release/
 *.keystore.properties
 keystore.properties
 iOS/AppStore/screenshots/*.zip
-iOS/AppStore/screenshots/*.mp4
