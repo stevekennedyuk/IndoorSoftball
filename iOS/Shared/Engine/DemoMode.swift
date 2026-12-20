@@ -11,6 +11,8 @@ import Foundation
 ///   outdoor  outdoor scoring game in progress
 ///   newgame  the New Game sheet, with a few games in History
 ///   history  the History tab
+///   play     App Store preview: Bottom 2 with 22 s left, the Owls' last points are
+///            scored live, time runs out, then the final result (about 28 s)
 ///
 /// The game is played through GameStore's own scoring calls, with timestamps in
 /// the past, so every number on screen comes from the real rules engine.
@@ -81,6 +83,24 @@ enum DemoMode {
             let b1 = now.addingTimeInterval(-150)
             store.startClock(at: b1)
             events(store, [plus, hrWith(1), plus], from: b1)
+        case "play":
+            let start = playOpening(store, now: now.addingTimeInterval(-700), currentStartedAgo: 0)
+            store.startClock(at: start)
+            events(store, top2Full, from: start)
+            store.startNextHalf(at: start.addingTimeInterval(305))
+            let b2 = now.addingTimeInterval(-278)          // 22 s left on the clock
+            store.startClock(at: b2)
+            events(store, [hr, plus, plus], from: b2)
+            let live: [(Double, Ev)] = [(2.5, plus), (5.5, minus), (8.0, plus), (10.5, plus), (13.0, plus), (16.0, plus)]
+            Task { @MainActor in
+                var t = 0.0
+                for (at, e) in live {
+                    try? await Task.sleep(for: .seconds(at - t)); t = at
+                    store.record(e.kind, runnersOn: e.runners)
+                }
+                try? await Task.sleep(for: .seconds(25.0 - t))
+                store.finishGame()
+            }
         default:
             break // newgame, history: handled by the views
         }

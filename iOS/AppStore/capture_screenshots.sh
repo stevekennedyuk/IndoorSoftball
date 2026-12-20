@@ -74,4 +74,24 @@ if [[ $ONLY == all || $ONLY == watch ]]; then
   u=$(udid_for "$WATCH"); echo "== Watch $u"; prepare $u $WAPP $WBUNDLE
   for s in live timeup final; do shoot $u $WBUNDLE $s watch_$s.png "" 6; done
 fi
+# App Store previews: IS_ONLY=preview records the IS_DEMO=play game on iPhone and iPad.
+record() { # udid file.mov seconds
+  # Close other apps first, or iOS shows a "◂ App" back link in the status bar.
+  for b in $BUNDLE uk.nettek.Tern uk.nettek.UmpireClicker; do xcrun simctl terminate "$1" $b 2>/dev/null || true; done
+  xcrun simctl io "$1" recordVideo --codec=h264 --force "$2" >/dev/null 2>&1 &
+  local rec=$!
+  sleep 1.5
+  SIMCTL_CHILD_IS_DEMO=play xcrun simctl launch "$1" $BUNDLE >/dev/null
+  sleep $3
+  kill -INT $rec; wait $rec 2>/dev/null || true
+}
+if [[ $ONLY == preview ]]; then
+  ENC=AppStore/encode-preview.sh
+  u=$(udid_for "$PHONE"); echo "== iPhone preview $u"; prepare $u $APP $BUNDLE
+  record $u /tmp/is-iphone.mov 30
+  $ENC /tmp/is-iphone.mov AppStore/screenshots/IndoorSoftball-preview-iPhone-886x1920.mp4 886x1920 2.8 27
+  u=$(udid_for "$PAD"); echo "== iPad preview $u"; prepare $u $APP $BUNDLE
+  record $u /tmp/is-ipad.mov 30
+  $ENC /tmp/is-ipad.mov AppStore/screenshots/IndoorSoftball-preview-iPad-1200x1600.mp4 1200x1600 2.8 27
+fi
 echo "done -> $OUT"
