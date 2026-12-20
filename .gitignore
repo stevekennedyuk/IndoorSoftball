@@ -23,3 +23,4 @@ Android/wear/release/
 *.ap_
 *.keystore.properties
 keystore.properties
+iOS/AppStore/screenshots/*.zip

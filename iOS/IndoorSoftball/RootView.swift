@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct RootView: View {
+    #if DEBUG
+    @State private var tab: Tab = DemoMode.screen == "history" ? .history : .game
+    #else
     @State private var tab = Tab.game
+    #endif
 
     enum Tab: Hashable { case game, history, settings }
 

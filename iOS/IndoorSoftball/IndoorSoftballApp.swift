@@ -23,7 +23,12 @@ struct IndoorSoftballApp: App {
         s.onGamesDeleted = { games, deleteFiles in
             if deleteFiles { games.forEach(archive.delete) }
         }
+        #if DEBUG
+        DemoMode.seed(s)
+        if DemoMode.screen == nil { AlertScheduler.requestAuthorization() }
+        #else
         AlertScheduler.requestAuthorization()
+        #endif
         // Keep the screen on if we relaunch into a game in progress.
         fb.gameActiveChanged(s.game.map { !$0.isFinished } ?? false)
     }

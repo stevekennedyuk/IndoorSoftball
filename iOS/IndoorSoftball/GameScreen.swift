@@ -3,7 +3,11 @@ import SwiftUI
 /// The Game tab: start screen, live scoring, or the finished-game summary.
 struct GameScreen: View {
     @Environment(GameStore.self) private var store
+    #if DEBUG
+    @State private var showNewGame = DemoMode.screen == "newgame"
+    #else
     @State private var showNewGame = false
+    #endif
 
     var body: some View {
         Group {

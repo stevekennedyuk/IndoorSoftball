@@ -12,7 +12,12 @@ struct IndoorSoftballWatchApp: App {
         _store = State(initialValue: s)
         feedback = fb
         SyncManager.shared.attach(s)
+        #if DEBUG
+        DemoMode.seed(s)
+        if DemoMode.screen == nil { AlertScheduler.requestAuthorization() }
+        #else
         AlertScheduler.requestAuthorization()
+        #endif
     }
 
     var body: some Scene {
